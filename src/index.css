@@ -3,7 +3,7 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: dark light;
   }
 
   body {
@@ -22,15 +22,15 @@
   }
 
   body.light {
-    background-color: #0a1a24;
+    background-color: #eef6fb;
     background-image:
-      radial-gradient(circle at 12% 10%, rgba(0, 204, 255, 0.12), transparent 40%),
-      radial-gradient(circle at 85% 5%, rgba(0, 150, 200, 0.12), transparent 36%),
-      linear-gradient(180deg, rgba(10, 26, 36, 0.98), rgba(8, 20, 30, 0.94)),
-      linear-gradient(transparent 95%, rgba(0, 255, 255, 0.06) 96%, transparent 98%),
-      linear-gradient(90deg, transparent 95%, rgba(0, 255, 255, 0.06) 96%, transparent 98%);
+      radial-gradient(circle at 14% 9%, rgba(0, 126, 167, 0.16), transparent 42%),
+      radial-gradient(circle at 86% 6%, rgba(0, 168, 204, 0.12), transparent 38%),
+      linear-gradient(180deg, rgba(244, 251, 255, 0.98), rgba(233, 245, 252, 0.95)),
+      linear-gradient(transparent 95%, rgba(0, 126, 167, 0.08) 96%, transparent 98%),
+      linear-gradient(90deg, transparent 95%, rgba(0, 126, 167, 0.08) 96%, transparent 98%);
     background-size: auto, auto, auto, 80px 80px, 80px 80px;
-    color: #d7f6ff;
+    color: #143447;
   }
 }
 
@@ -46,7 +46,12 @@
 }
 
 body.light .glass-panel {
-  @apply bg-slate-800/60 border-slate-700;
+  background-color: rgba(255, 255, 255, 0.86);
+  border-color: rgba(0, 126, 167, 0.20);
+  box-shadow:
+    0 0 0 1px rgba(0, 126, 167, 0.12),
+    0 0 20px rgba(0, 126, 167, 0.10),
+    inset 0 0 0 1px rgba(0, 126, 167, 0.08);
 }
 
 .mono {
@@ -65,6 +70,19 @@ body.light .glass-panel {
     --app-accent-2: #1fb7ff;
     --app-warn: #ff9b4a;
     --app-danger: #ff4d6d;
+  }
+
+  body.theme-cyber.light {
+    --app-bg: #eef6fb;
+    --app-surface: rgba(255, 255, 255, 0.86);
+    --app-surface-2: rgba(243, 251, 255, 0.95);
+    --app-border: rgba(0, 126, 167, 0.24);
+    --app-text: #143447;
+    --app-muted: #41697d;
+    --app-accent: #007ea7;
+    --app-accent-2: #006b8f;
+    --app-warn: #b86a00;
+    --app-danger: #c53030;
   }
 
   body.theme-cyber .bg-slate-900 {

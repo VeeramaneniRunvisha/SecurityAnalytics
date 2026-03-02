@@ -405,7 +405,7 @@ const AdminPanel = () => {
                             <ShieldCheck size={20} className="text-red-400" />
                         </div>
                         <span className="text-lg font-bold bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">Admin Dashboard</span>
-                        <span className="hidden md:flex items-center gap-1 text-xs text-slate-500 bg-slate-800 px-2 py-1 rounded-full border border-slate-700">
+                        <span className="hud-no-corner hidden md:flex items-center gap-1 text-xs text-slate-500 bg-slate-800 px-2 py-1 rounded-full border border-slate-700">
                             <div className="w-1.5 h-1.5 rounded-full bg-green-400" /> Live
                         </span>
                     </div>

@@ -3,10 +3,16 @@ import { LayoutDashboard, Activity, Zap, Search, FileText, Info, Settings, Shiel
 import { NavLink } from 'react-router-dom';
 
 const Sidebar = () => {
-    const user = JSON.parse(localStorage.getItem('user') || '{}');
-    const username = user.username || 'Guest';
-    const initial = username.charAt(0).toUpperCase();
-    const isAdmin = user.role === 'Admin';
+    let user = null;
+    try {
+        user = JSON.parse(localStorage.getItem('user') || 'null');
+    } catch {
+        user = null;
+    }
+    const username = user?.username || '';
+    const initial = username ? username.charAt(0).toUpperCase() : '?';
+    const isAdmin = user?.role === 'Admin';
+    const isAuthenticated = Boolean(user);
 
     return (
         <aside className="w-64 bg-slate-900 border-r border-slate-800 flex flex-col">
@@ -35,15 +41,24 @@ const Sidebar = () => {
             </nav>
 
             <div className="p-4 border-t border-slate-800">
-                <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 rounded-full bg-emerald-500/15 flex items-center justify-center">
-                        <span className="text-sm font-semibold text-emerald-300">{initial}</span>
+                {isAuthenticated ? (
+                    <div className="flex items-center space-x-3">
+                        <div className="w-8 h-8 rounded-full bg-emerald-500/15 flex items-center justify-center">
+                            <span className="text-sm font-semibold text-emerald-300">{initial}</span>
+                        </div>
+                        <div>
+                            <p className="text-sm font-medium text-slate-100">{username}</p>
+                            <p className="text-xs text-slate-500">Online</p>
+                        </div>
                     </div>
-                    <div>
-                        <p className="text-sm font-medium text-slate-100">{username}</p>
-                        <p className="text-xs text-slate-500">Online</p>
-                    </div>
-                </div>
+                ) : (
+                    <a
+                        href="/login"
+                        className="block text-center text-sm font-medium text-emerald-300 hover:text-emerald-200 border border-emerald-500/30 hover:border-emerald-400/40 rounded-lg px-3 py-2 transition-colors"
+                    >
+                        Sign In
+                    </a>
+                )}
             </div>
         </aside>
     );

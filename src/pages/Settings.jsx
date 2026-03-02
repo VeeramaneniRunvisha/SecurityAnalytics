@@ -11,13 +11,8 @@ const Settings = () => {
         localStorage.setItem('theme', theme);
 
         // Apply Theme Globally
-        if (theme === 'light') {
-            document.body.classList.add('theme-cyber');
-            document.body.classList.add('light');
-        } else {
-            document.body.classList.add('theme-cyber');
-            document.body.classList.remove('light');
-        }
+        document.body.classList.add('theme-cyber');
+        document.body.classList.toggle('light', theme === 'light');
 
         setSaved(true);
         setTimeout(() => setSaved(false), 3000);

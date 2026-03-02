@@ -213,20 +213,19 @@ const Dashboard = () => {
         return "Total Network Packets";
     }, [selectedProtocol, stats.monitoring_mode, dominantProtocol]);
 
-    const scopedPacketValue = React.useMemo(() => {
-        const windowTotal = chartData.reduce((sum, point) => sum + Number(point.packets || 0), 0);
-        const protocolCounts = Object.values(stats.protocols || {}).reduce((sum, v) => sum + Number(v || 0), 0);
+    const packetCardValue = React.useMemo(() => {
         const selectedCount = Number((stats.protocols && stats.protocols[selectedProtocol]) || 0);
-
-        let scoped = windowTotal;
-        if (selectedProtocol !== 'All Protocols' && protocolCounts > 0) {
-            scoped = Math.round(windowTotal * (selectedCount / protocolCounts));
+        if (selectedProtocol !== 'All Protocols') {
+            return selectedCount.toLocaleString();
         }
 
-        if (scoped > 0) return scoped.toLocaleString();
-        if (selectedProtocol === 'All Protocols') return Number(stats.total_packets || 0).toLocaleString();
-        return selectedCount.toLocaleString();
-    }, [chartData, selectedProtocol, stats.protocols, stats.total_packets]);
+        if (stats.monitoring_mode === 'Imported Data Analysis') {
+            const dominantCount = Number((stats.protocols && stats.protocols[dominantProtocol]) || 0);
+            return dominantCount.toLocaleString();
+        }
+
+        return Number(stats.total_packets || 0).toLocaleString();
+    }, [selectedProtocol, stats.monitoring_mode, stats.protocols, stats.total_packets, dominantProtocol]);
 
     return (
         <div className="space-y-6">
@@ -339,7 +338,7 @@ const Dashboard = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <StatCard
                     title={primaryCardTitle}
-                    value={scopedPacketValue}
+                    value={packetCardValue}
                     icon={<Activity className="text-blue-400" />}
                     trend="+Live"
                     subtitle="Packets Captured"

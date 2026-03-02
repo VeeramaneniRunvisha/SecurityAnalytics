@@ -13,6 +13,14 @@ const Header = () => {
   const hasInitialized = React.useRef(false);
   const dropdownRef = React.useRef(null);
   const clearedSetRef = React.useRef(new Set());
+  const user = React.useMemo(() => {
+    try {
+      return JSON.parse(localStorage.getItem("user") || "null");
+    } catch {
+      return null;
+    }
+  }, []);
+  const isAuthenticated = Boolean(user);
 
   const unreadCount = Math.max(0, notifications.length - lastReadCount);
 
@@ -109,17 +117,17 @@ const Header = () => {
         </div>
 
         <div className="flex items-center space-x-4">
-          {localStorage.getItem("user") && (
-            <button
-              onClick={() => {
+          <button
+            onClick={() => {
+              if (isAuthenticated) {
                 localStorage.removeItem("user");
-                window.location.href = "/login";
-              }}
-              className="text-sm font-medium text-slate-200 hover:text-white bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg transition-colors"
-            >
-              Sign Out
-            </button>
-          )}
+              }
+              window.location.href = "/login";
+            }}
+            className="text-sm font-medium text-slate-200 hover:text-white bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg transition-colors"
+          >
+            {isAuthenticated ? "Sign Out" : "Sign In"}
+          </button>
           <div className="hidden lg:block text-xs mono px-2 py-1 rounded-md border border-slate-800 bg-slate-800 text-slate-400 hud-no-corner">
             DATA SOURCE:{" "}
             <span
